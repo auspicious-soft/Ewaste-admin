@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": false,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@env": ["./src/web/shims/env.ts"],
+      "@react-native-async-storage/async-storage": ["./src/web/shims/asyncStorage.ts"],
+      "@react-native-community/netinfo": ["./src/web/shims/netinfo.ts"],
+      "@d11/react-native-fast-image": ["./src/web/shims/fastImage.tsx"],
+      "react-native-linear-gradient": ["./src/web/shims/linearGradient.tsx"],
+      "react-native-image-picker": ["./src/web/shims/imagePicker.ts"],
+      "react-native-svg": ["./src/web/shims/svg.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

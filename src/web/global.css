@@ -1,0 +1,81 @@
+@import './fonts.css';
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  font-family: 'PlusJakartaSans-Regular', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+/* react-native-web inputs: no browser focus ring (the app draws its own border) */
+input,
+textarea {
+  outline: none;
+  /* inputs have an intrinsic width: let flex rows (OTP boxes...) shrink them */
+  min-width: 0;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Keyboard focus stays visible for accessibility */
+[role='button']:focus-visible,
+[role='link']:focus-visible,
+a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* Thin scrollbars on desktop */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Map pin (Components/WebMap.tsx) */
+.revolt-map-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+.revolt-map-pin {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.revolt-map-pin__halo {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  background: rgba(59, 130, 246, 0.2);
+}
+.revolt-map-pin svg {
+  position: relative;
+}
+.leaflet-container {
+  font-family: 'PlusJakartaSans-Regular', system-ui, sans-serif;
+}

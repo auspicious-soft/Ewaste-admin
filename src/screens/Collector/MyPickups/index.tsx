@@ -198,13 +198,7 @@ const CollectorMyPickups: FC<CollectorMyPickupsScreenProps> = ({
 
         {/* Images Row */}
         {displayedImages.length > 0 && (
-          <View
-            style={[
-              styles.imagesRow,
-              displayedImages.length < maxVisibleImages &&
-                styles.imagesRowStart,
-            ]}
-          >
+          <View style={styles.imagesRow}>
             {displayedImages.map((img, index) => {
               const isLastWithExtra =
                 hasExtra && index === maxVisibleImages - 1;
@@ -495,12 +489,10 @@ const styles = StyleSheet.create({
   imagesRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: verticalScale(14),
-  },
-  imagesRowStart: {
     justifyContent: 'flex-start',
+    flexWrap: 'wrap',
     gap: horizontalScale(10),
+    marginTop: verticalScale(14),
   },
   imageWrapper: {
     borderRadius: horizontalScale(10),

@@ -505,10 +505,11 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     rowGap: verticalScale(12),
+
   },
   pictureCard: {
     width: '48.5%',
-    height: verticalScale(165),
+    height: verticalScale(420),
     borderRadius: horizontalScale(10),
     overflow: 'hidden',
     backgroundColor: COLORS.offwhite,

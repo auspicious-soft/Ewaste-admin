@@ -2,7 +2,6 @@ import React, { ComponentRef, FC, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
-  Linking,
   NativeScrollEvent,
   NativeSyntheticEvent,
   RefreshControl,
@@ -19,8 +18,7 @@ import {
 } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
-import ICONS from '../../Assets/Icons';
-import CustomIcon from '../../Components/CustomIcon';
+import CallButton from '../../Components/CallButton';
 import { CustomText } from '../../Components/CustomText';
 import PickupCard from '../../Components/PickupCard';
 import IMAGES from '../../Assets/Images';
@@ -89,12 +87,6 @@ const Pickups: FC = () => {
     ...tab,
     label: `${tab.label} (${counts[tab.id]})`,
   }));
-
-  const handleCall = (phoneNumber: string) => {
-    Linking.openURL(`tel:${phoneNumber}`).catch(err => {
-      console.warn('Failed to make a phone call:', err);
-    });
-  };
 
   const scrollTabPillIntoView = (index: number) => {
     tabsScrollRef.current?.scrollTo({
@@ -392,17 +384,7 @@ const Pickups: FC = () => {
                         </View>
 
                         {!!item.collector.phone && (
-                          <TouchableOpacity
-                            activeOpacity={0.8}
-                            onPress={() => handleCall(item.collector!.phone)}
-                            style={styles.callButton}
-                          >
-                            <CustomIcon
-                              Icon={ICONS.callIcon}
-                              width={verticalScale(32)}
-                              height={verticalScale(32)}
-                            />
-                          </TouchableOpacity>
+                          <CallButton phone={item.collector.phone} />
                         )}
                       </View>
                     )}
@@ -796,10 +778,6 @@ const styles = StyleSheet.create({
   collectorTextContainer: {
     flex: 1,
     justifyContent: 'center',
-  },
-  callButton: {
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   pastSectionHeader: {
     flexDirection: 'row',

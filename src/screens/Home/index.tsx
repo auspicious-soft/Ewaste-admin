@@ -2,7 +2,6 @@ import React, { FC, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Image,
-  Linking,
   RefreshControl,
   ScrollView,
   StatusBar,
@@ -14,6 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useIsFocused, useNavigation } from '@react-navigation/native';
 
 import ICONS from '../../Assets/Icons';
+import CallButton from '../../Components/CallButton';
 import CustomIcon from '../../Components/CustomIcon';
 import { CustomText } from '../../Components/CustomText';
 import PickupCard from '../../Components/PickupCard';
@@ -545,21 +545,7 @@ const Home: FC = () => {
                     </View>
 
                     {!!activePickup.collector.phone && (
-                      <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={() =>
-                          Linking.openURL(
-                            `tel:${activePickup.collector?.phone}`,
-                          ).catch(() => {})
-                        }
-                        style={styles.callButton}
-                      >
-                        <CustomIcon
-                          Icon={ICONS.callIcon}
-                          width={verticalScale(32)}
-                          height={verticalScale(32)}
-                        />
-                      </TouchableOpacity>
+                      <CallButton phone={activePickup.collector.phone} />
                     )}
                   </View>
                 </>
@@ -921,9 +907,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   collectorLeft: {
+    flex: 1,
+    flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: horizontalScale(10),
+    marginRight: horizontalScale(8),
   },
   collectorAvatar: {
     width: verticalScale(36),
@@ -932,13 +921,10 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.border,
   },
   collectorTextContainer: {
+    flex: 1,
     justifyContent: 'center',
   },
 
-  callButton: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
   categorySectionHeader: {
     marginTop: verticalScale(22),
     marginBottom: verticalScale(12),

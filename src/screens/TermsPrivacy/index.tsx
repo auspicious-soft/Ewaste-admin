@@ -26,6 +26,8 @@ import {
   verticalScale,
 } from '../../Utilities/Metrics';
 
+const SUPPORT_PHONE = '+18001234567';
+
 // Enable layout animation on Android
 if (
   Platform.OS === 'android' &&
@@ -205,16 +207,15 @@ const TermsPrivacy: FC<TermsPrivacyScreenProps> = ({ navigation, route }) => {
   };
 
   const handleCallSupport = () => {
-    const supportPhone = '+18001234567';
     Alert.alert(
       'Call Support',
-      'Would you like to connect with Revolt customer support helpline?',
+      `Would you like to connect with Revolt customer support helpline at ${SUPPORT_PHONE}?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Call',
           onPress: () => {
-            Linking.openURL(`tel:${supportPhone}`).catch(() => {
+            Linking.openURL(`tel:${SUPPORT_PHONE}`).catch(() => {
               showToast({
                 type: 'info',
                 title: 'Notice',
@@ -310,7 +311,7 @@ const TermsPrivacy: FC<TermsPrivacyScreenProps> = ({ navigation, route }) => {
               fontSize={13}
               color={COLORS.white}
             >
-              Call Support
+              {`Call Support · ${SUPPORT_PHONE}`}
             </CustomText>
           </TouchableOpacity>
         </View>

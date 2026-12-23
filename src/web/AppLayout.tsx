@@ -21,6 +21,7 @@ import { useNotifications } from '../Services/NotificationService';
 import COLORS from '../Utilities/Colors';
 import { CONTENT_WIDTH, useResponsive } from '../Utilities/Responsive';
 import { getUserFullName, getUserInitials } from '../Utilities/UserHelpers';
+import { horizontalScale, verticalScale } from '../Utilities/Metrics';
 
 export const PAGE_BACKGROUND = '#F1F5F9';
 const SIDEBAR_WIDTH = 264;
@@ -213,9 +214,10 @@ const Sidebar = ({ area, state, navigation }: SidebarProps) => {
           onPress={() => navigation.navigate('createPickup')}
           style={({ hovered }: any) => [styles.ctaButton, hovered && styles.ctaHovered]}
         >
-          <CustomText fontFamily="plusBold" fontSize={18} color={COLORS.white}>
+          <CustomText fontFamily="plusBold" fontSize={20} color={COLORS.white} style={{marginBottom: verticalScale(5)}}>
             +
           </CustomText>
+
           <CustomText fontFamily="plusSemiBold" fontSize={14} color={COLORS.white}>
             Schedule Pickup
           </CustomText>
@@ -435,7 +437,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: horizontalScale(4),
     height: 46,
     borderRadius: 12,
     backgroundColor: COLORS.primaryBlue,

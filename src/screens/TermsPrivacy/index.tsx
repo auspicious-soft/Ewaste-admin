@@ -478,6 +478,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    flex:1
   },
   tabPillActive: {
     backgroundColor: COLORS.black,

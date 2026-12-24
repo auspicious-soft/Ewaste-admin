@@ -71,6 +71,36 @@ const ImageViewerModal: FC<ImageViewerModalProps> = ({
     }
   }, [visible, initialIndex, photoList.length]);
 
+  const goToIndex = (index: number) => {
+    if (index < 0 || index >= photoList.length) {
+      return;
+    }
+    flatListRef.current?.scrollToIndex({ index, animated: true });
+    setCurrentIndex(index);
+  };
+
+  // Keyboard navigation on web: left/right arrows switch images, Esc closes
+  useEffect(() => {
+    if (!visible || typeof window === 'undefined') {
+      return;
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        goToIndex(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        goToIndex(currentIndex + 1);
+      } else if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, currentIndex, photoList.length]);
+
+  const hasPrev = currentIndex > 0;
+  const hasNext = currentIndex < photoList.length - 1;
+
   return (
     <Modal
       visible={visible}
@@ -175,6 +205,44 @@ const ImageViewerModal: FC<ImageViewerModalProps> = ({
               </View>
             )}
           />
+
+          {/* Previous / Next arrows */}
+          {photoList.length > 1 && hasPrev && (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Previous image"
+              onPress={() => goToIndex(currentIndex - 1)}
+              style={[styles.navButton, styles.navButtonLeft]}
+            >
+              <CustomText
+                fontFamily="plusBold"
+                fontSize={28}
+                color={COLORS.white}
+                style={styles.navArrowText}
+              >
+                ‹
+              </CustomText>
+            </TouchableOpacity>
+          )}
+          {photoList.length > 1 && hasNext && (
+            <TouchableOpacity
+              activeOpacity={0.7}
+              accessibilityRole="button"
+              accessibilityLabel="Next image"
+              onPress={() => goToIndex(currentIndex + 1)}
+              style={[styles.navButton, styles.navButtonRight]}
+            >
+              <CustomText
+                fontFamily="plusBold"
+                fontSize={28}
+                color={COLORS.white}
+                style={styles.navArrowText}
+              >
+                ›
+              </CustomText>
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Bottom Pagination Dots */}
@@ -257,10 +325,16 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: 'rgba(255, 255, 255, 0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 20,
+  },
+  navArrowText: {
+    lineHeight: 30,
+    marginTop: -3,
   },
   navButtonLeft: {
     left: 16,

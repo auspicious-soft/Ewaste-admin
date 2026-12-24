@@ -197,11 +197,8 @@ const Sidebar = ({ area, state, navigation }: SidebarProps) => {
   return (
     <View style={styles.sidebar}>
       <Pressable style={styles.brand} onPress={() => goToTab(items[0].route)}>
-        <Image source={IMAGES.AppIcon} style={styles.brandIcon} />
-        <View>
-          <CustomText fontFamily="plusBold" fontSize={20} color={COLORS.white}>
-            Revolt
-          </CustomText>
+        <View style={{ gap: 6 }}>
+          <Image source={IMAGES.BrandLogo} style={styles.brandIcon} resizeMode="contain" accessibilityLabel="Ekovia" />
           <CustomText fontFamily="plusMedium" fontSize={10} color={COLORS.mutedText}>
             {isCollector ? 'Collector Portal' : 'E-Waste Collection'}
           </CustomText>
@@ -364,10 +361,7 @@ const AuthLayout = ({ children, state }: LayoutArgs) => {
       <View style={styles.authBrand}>
         <View style={styles.authBrandContent}>
           <View style={styles.authLogoRow}>
-            <Image source={IMAGES.AppIcon} style={styles.authLogo} />
-            <CustomText fontFamily="plusBold" fontSize={24} color={COLORS.white}>
-              Revolt
-            </CustomText>
+            <Image source={IMAGES.BrandLogo} style={styles.authLogo} resizeMode="contain" accessibilityLabel="Ekovia" />
           </View>
           <View>
             <CustomText fontFamily="plusBold" fontSize={34} color={COLORS.white} style={styles.authHeadline}>
@@ -378,7 +372,7 @@ const AuthLayout = ({ children, state }: LayoutArgs) => {
             </CustomText>
           </View>
           <CustomText fontFamily="plusRegular" fontSize={12} color={COLORS.secondaryText}>
-            © {new Date().getFullYear()} Revolt · E-Waste Collection
+            © {new Date().getFullYear()} Ekovia · E-Waste Collection
           </CustomText>
         </View>
       </View>
@@ -432,7 +426,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     marginBottom: 28,
   },
-  brandIcon: { width: 40, height: 40, borderRadius: 10 },
+  // e-wasteLogo.png is 644x200
+  brandIcon: { width: 129, height: 40 },
   ctaButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -510,7 +505,7 @@ const styles = StyleSheet.create({
     maxWidth: 620,
   },
   authLogoRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  authLogo: { width: 44, height: 44, borderRadius: 12 },
+  authLogo: { width: 142, height: 44 },
   authHeadline: { lineHeight: 44, marginBottom: 14 },
   authSub: { lineHeight: 24, maxWidth: 440 },
   authPane: {

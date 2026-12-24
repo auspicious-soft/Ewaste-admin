@@ -1,5 +1,5 @@
 /**
- * Website intro (the root URL "/"): what Revolt is, how a pickup works, what can be
+ * Website intro (the root URL "/"): what Ekovia is, how a pickup works, what can be
  * recycled, and the way into the app for customers and collectors.
  */
 import React, { FC, useRef } from 'react';
@@ -182,10 +182,7 @@ const Intro: FC<IntroProps> = ({ navigation }) => {
       <View style={styles.navbar}>
         <View style={[container, styles.navInner]}>
           <Pressable style={styles.logoRow} onPress={() => scrollRef.current?.scrollTo({ y: 0, animated: true })}>
-            <Image source={IMAGES.AppIcon} style={styles.logo} accessibilityLabel="Revolt" />
-            <T size={22} weight="bold" color={COLORS.white}>
-              Revolt
-            </T>
+            <Image source={IMAGES.BrandLogo} style={styles.logo} resizeMode="contain" accessibilityLabel="Ekovia" />
           </Pressable>
 
           {isDesktop && (
@@ -193,7 +190,7 @@ const Intro: FC<IntroProps> = ({ navigation }) => {
               {[
                 ['how', 'How it works'],
                 ['collect', 'What we collect'],
-                ['why', 'Why Revolt'],
+                ['why', 'Why Ekovia'],
                 ['collectors', 'For collectors'],
               ].map(([key, label]) => (
                 <Pressable key={key} onPress={() => scrollTo(key)} accessibilityRole="link">
@@ -386,10 +383,10 @@ const Intro: FC<IntroProps> = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Why Revolt */}
+        {/* Why Ekovia */}
         <View onLayout={trackSection('why')} style={[container, styles.section]}>
           <T size={13} weight="bold" color={COLORS.primaryBlue} style={styles.eyebrow}>
-            WHY REVOLT
+            WHY EKOVIA
           </T>
           <T size={isTablet ? 38 : 28} weight="bold" color={COLORS.darkblue} lh={isTablet ? 48 : 36} style={styles.sectionTitle} accessibilityRole="header">
             Don't throw it. Sell it.
@@ -468,11 +465,8 @@ const Intro: FC<IntroProps> = ({ navigation }) => {
         <View style={styles.footer}>
           <View style={[container, styles.footerInner, { flexDirection: isTablet ? 'row' : 'column' }]}>
             <View style={styles.logoRow}>
-              <Image source={IMAGES.AppIcon} style={styles.logoSmall} />
-              <View>
-                <T size={16} weight="bold" color={COLORS.white}>
-                  Revolt
-                </T>
+              <View style={{ gap: 6 }}>
+                <Image source={IMAGES.BrandLogo} style={styles.logoSmall} resizeMode="contain" accessibilityLabel="Ekovia" />
                 <T size={12} color={COLORS.mutedText}>
                   E-Waste Collection
                 </T>
@@ -496,7 +490,7 @@ const Intro: FC<IntroProps> = ({ navigation }) => {
               </Pressable>
             </View>
             <T size={12} color={COLORS.secondaryText}>
-              © {new Date().getFullYear()} Revolt. All rights reserved.
+              © {new Date().getFullYear()} Ekovia. All rights reserved.
             </T>
           </View>
         </View>
@@ -530,8 +524,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logo: { width: 36, height: 36, borderRadius: 9 },
-  logoSmall: { width: 40, height: 40, borderRadius: 10 },
+  // e-wasteLogo.png is 644x200
+  logo: { width: 116, height: 36 },
+  logoSmall: { width: 116, height: 36 },
   navLinks: { flexDirection: 'row', gap: 32 },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   navGhost: { paddingHorizontal: 16, height: 40, justifyContent: 'center' },

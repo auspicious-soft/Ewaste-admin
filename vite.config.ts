@@ -7,7 +7,7 @@ const shim = (file: string) =>
   fileURLToPath(new URL(`./src/web/shims/${file}`, import.meta.url));
 
 /**
- * The website runs the Revolt React Native screens on react-native-web.
+ * The website runs the Ekovia React Native screens on react-native-web.
  * Native-only packages are swapped for small web implementations in src/web/shims.
  */
 export default defineConfig(({ mode }) => ({

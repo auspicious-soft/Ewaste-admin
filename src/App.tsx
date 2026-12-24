@@ -25,7 +25,7 @@ const navigationTheme = {
 
 const documentTitle = {
   formatter: (options?: { title?: string }) =>
-    options?.title ? `${options.title} | Revolt` : 'Revolt | Doorstep E-Waste Pickup',
+    options?.title ? `${options.title} | Ekovia` : 'Ekovia | Doorstep E-Waste Pickup',
 };
 
 function App() {

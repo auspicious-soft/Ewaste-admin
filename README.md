@@ -1,6 +1,6 @@
-# Revolt Website
+# Ekovia Website
 
-The Revolt app (`../Revolt`, React Native) running in the browser. It uses the same
+The Ekovia app (`../Revolt`, React Native) running in the browser. It uses the same
 screens, the same state and data layer (Redux Toolkit, React Query, axios) and the same
 backend API (`../e-waste-backend`). It is built with **Vite + react-native-web**.
 

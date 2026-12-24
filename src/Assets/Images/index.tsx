@@ -30,6 +30,8 @@ const IMAGES = {
   redPhoneDmg: asset(redPhoneDmg),
   NoInternet: asset(NoInternet),
   AppIcon: asset(AppIcon),
+  // Full wordmark (blue mark + white text), served from public/: use on dark backgrounds
+  BrandLogo: asset('/e-wasteLogo.png'),
 };
 
 export default IMAGES;

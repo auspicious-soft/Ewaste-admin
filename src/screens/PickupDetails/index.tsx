@@ -192,7 +192,7 @@ const PickupDetails: FC<PickupDetailsScreenProps> = ({ navigation, route }) => {
           style={styles.gradientContainer}
         >
           <View style={styles.bannerCard}>
-            {/* Revolt Linear R Watermark Logo */}
+            {/* Ekovia Linear R Watermark Logo */}
             <View style={styles.watermarkContainer} pointerEvents="none">
               <CustomIcon
                 Icon={watermarkIcon}

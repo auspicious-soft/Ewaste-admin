@@ -164,7 +164,7 @@ const FAQ_DATA: FAQItem[] = [
   {
     id: 'account_5',
     category: 'My Account',
-    question: 'Is my personal data safe with Revolt?',
+    question: 'Is my personal data safe with Ekovia?',
     answer:
       'Yes, we follow strict data privacy standards. Your address and contact details are encrypted and only shared with your assigned collector during active pickups.',
   },
@@ -262,7 +262,7 @@ const HelpSupport: FC<HelpSupportScreenProps> = ({ navigation, route }) => {
   const handleCallSupport = () => {
     Alert.alert(
       'Call Support',
-      `Would you like to connect with Revolt customer support helpline at ${SUPPORT_PHONE}?`,
+      `Would you like to connect with Ekovia customer support helpline at ${SUPPORT_PHONE}?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {

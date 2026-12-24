@@ -51,7 +51,7 @@ const TERMS_DATA: PolicyItem[] = [
     number: '01',
     title: 'About the application',
     description:
-      'Revolt E-Waste Collection connects you with collectors nearby, so your old electronics can be picked up from your door and paid for at pickup.',
+      'Ekovia E-Waste Collection connects you with collectors nearby, so your old electronics can be picked up from your door and paid for at pickup.',
   },
   {
     id: 't2',
@@ -209,7 +209,7 @@ const TermsPrivacy: FC<TermsPrivacyScreenProps> = ({ navigation, route }) => {
   const handleCallSupport = () => {
     Alert.alert(
       'Call Support',
-      `Would you like to connect with Revolt customer support helpline at ${SUPPORT_PHONE}?`,
+      `Would you like to connect with Ekovia customer support helpline at ${SUPPORT_PHONE}?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {

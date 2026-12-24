@@ -485,11 +485,14 @@ const styles = StyleSheet.create({
   },
   addressRow: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     width: '100%',
   },
   addressIcon: {
-    marginTop: verticalScale(1),
+    width: verticalScale(24),
+    height: verticalScale(24),
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   addressText: {
     flex: 1,

@@ -11,6 +11,7 @@ import ICONS from '../../Assets/Icons';
 import CustomIcon from '../CustomIcon';
 import { CustomText } from '../CustomText';
 import COLORS from '../../Utilities/Colors';
+import { useModalOverlayInset } from '../../Utilities/ModalLayout';
 import { formatOrderId } from '../../Utilities/Formatters';
 import { horizontalScale, verticalScale } from '../../Utilities/Metrics';
 
@@ -35,6 +36,7 @@ const PickupCollectedModal: FC<PickupCollectedModalProps> = ({
   amount = 0,
   paymentMode = '',
 }) => {
+  const overlayInset = useModalOverlayInset(horizontalScale(24));
   const formattedAmount =
     typeof amount === 'number'
       ? `₹ ${amount}`
@@ -52,7 +54,7 @@ const PickupCollectedModal: FC<PickupCollectedModalProps> = ({
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, overlayInset]}>
         {/* Backdrop */}
         <Pressable style={styles.backdrop} onPress={onClose} />
 

@@ -7,6 +7,7 @@ import type { WebMapHandle } from '../WebMap';
 // Leaflet loads only when a map is opened
 const WebMap = React.lazy(() => import('../WebMap'));
 import { useResponsive } from '../../Utilities/Responsive';
+import { useModalOverlayInset } from '../../Utilities/ModalLayout';
 import { mapModalStyles } from './mapModalStyles';
 
 import ICONS from '../../Assets/Icons';
@@ -45,6 +46,7 @@ const NavigationMapModal: FC<NavigationMapModalProps> = ({
   destination,
   onClose,
 }) => {
+  const overlayInset = useModalOverlayInset(24);
   const insets = useSafeAreaInsets();
   const { isTablet } = useResponsive();
   const mapRef = useRef<WebMapHandle>(null);
@@ -295,7 +297,7 @@ const NavigationMapModal: FC<NavigationMapModalProps> = ({
       onRequestClose={onClose}
     >
       {isTablet ? (
-        <View style={mapModalStyles.desktopOverlay}>{content}</View>
+        <View style={[mapModalStyles.desktopOverlay, overlayInset]}>{content}</View>
       ) : (
         content
       )}

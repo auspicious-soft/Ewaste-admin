@@ -19,6 +19,7 @@ const WebMap = React.lazy(() => import('../WebMap'));
 import COLORS from '../../Utilities/Colors';
 import { horizontalScale, verticalScale } from '../../Utilities/Metrics';
 import { useResponsive } from '../../Utilities/Responsive';
+import { useModalOverlayInset } from '../../Utilities/ModalLayout';
 import { mapModalStyles } from './mapModalStyles';
 
 type Coordinate = {
@@ -50,6 +51,7 @@ const MapModal: FC<MapModalProps> = ({
 }) => {
   const insets = useSafeAreaInsets();
   const { isTablet } = useResponsive();
+  const overlayInset = useModalOverlayInset(24);
 
   const mapRef = useRef<WebMapHandle>(null);
   const debounceTimerRef = useRef<any>(null);
@@ -349,7 +351,7 @@ const MapModal: FC<MapModalProps> = ({
       onRequestClose={onClose}
     >
       {isTablet ? (
-        <View style={mapModalStyles.desktopOverlay}>{renderContent()}</View>
+        <View style={[mapModalStyles.desktopOverlay, overlayInset]}>{renderContent()}</View>
       ) : (
         renderContent()
       )}

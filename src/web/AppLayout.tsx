@@ -22,6 +22,7 @@ import COLORS from '../Utilities/Colors';
 import { CONTENT_WIDTH, useResponsive } from '../Utilities/Responsive';
 import { getUserFullName, getUserInitials } from '../Utilities/UserHelpers';
 import { horizontalScale, verticalScale } from '../Utilities/Metrics';
+import { setSidebarInset } from '../Utilities/ModalLayout';
 
 export const PAGE_BACKGROUND = '#F1F5F9';
 const SIDEBAR_WIDTH = 264;
@@ -190,6 +191,12 @@ const Sidebar = ({ area, state, navigation }: SidebarProps) => {
   const tabsRoute = isCollector ? 'collectorTabs' : 'tabs';
   const items = isCollector ? COLLECTOR_ITEMS : USER_ITEMS;
   const activeTab = getActiveTab(state, tabsRoute, items[0].route);
+
+  // Lets modals centre themselves in the main area, beside this sidebar
+  useEffect(() => {
+    setSidebarInset(SIDEBAR_WIDTH);
+    return () => setSidebarInset(0);
+  }, []);
 
   const goToTab = (route: string) =>
     navigation.navigate(tabsRoute, { screen: route });

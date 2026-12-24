@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import COLORS from '../Utilities/Colors';
+import { useModalOverlayInset } from '../Utilities/ModalLayout';
 import { verticalScale } from '../Utilities/Metrics';
 import { CustomText } from '../Components/CustomText';
 import PrimaryButton from '../Components/PrimaryButton';
@@ -41,6 +42,7 @@ export const NetworkProvider: React.FC<NetworkProviderProps> = ({
   children,
 }) => {
   const [isConnected, setIsConnected] = useState(true);
+  const overlayInset = useModalOverlayInset();
   const [isVisible, setIsVisible] = useState(false);
   const [checking, setChecking] = useState(false);
 
@@ -74,7 +76,7 @@ export const NetworkProvider: React.FC<NetworkProviderProps> = ({
       {children}
 
       <Modal visible={isVisible} transparent animationType="fade">
-        <SafeAreaView style={styles.overlay}>
+        <SafeAreaView style={[styles.overlay, overlayInset]}>
           <View style={styles.card}>
             <Image
               source={IMAGES.NoInternet}

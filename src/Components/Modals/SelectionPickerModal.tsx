@@ -15,8 +15,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import FONTS from '../../Assets/Fonts';
 import ICONS from '../../Assets/Icons';
 import COLORS from '../../Utilities/Colors';
+import { useSheetLayout } from '../../Utilities/ModalLayout';
 import {
-  deviceHeight,
   horizontalScale,
   responsiveFontSize,
   verticalScale,
@@ -46,6 +46,7 @@ const SelectionPickerModal: FC<SelectionPickerModalProps> = ({
   onClose,
 }) => {
   const insets = useSafeAreaInsets();
+  const sheetLayout = useSheetLayout();
   const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
@@ -71,12 +72,12 @@ const SelectionPickerModal: FC<SelectionPickerModalProps> = ({
     <Modal
       visible={visible}
       transparent
-      animationType="slide"
+      animationType="fade"
       statusBarTranslucent
       onRequestClose={onClose}
     >
       <KeyboardAvoidingView
-        style={styles.overlay}
+        style={[styles.overlay, sheetLayout.overlay]}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <Pressable style={styles.backdrop} onPress={onClose} />
@@ -84,6 +85,7 @@ const SelectionPickerModal: FC<SelectionPickerModalProps> = ({
         <View
           style={[
             styles.sheetContainer,
+            sheetLayout.sheet,
             { paddingBottom: Math.max(insets.bottom, verticalScale(16)) },
           ]}
         >
@@ -208,7 +210,10 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: horizontalScale(24),
     borderTopRightRadius: horizontalScale(24),
     paddingHorizontal: horizontalScale(20),
-    height: deviceHeight * 0.72,
+    // Percent of the live window (not deviceHeight, which is fixed at load and at least
+    // 640px) so the sheet never runs past the top of a short or zoomed-in window
+    height: '80%',
+    maxHeight: 640,
   },
   handle: {
     width: horizontalScale(40),

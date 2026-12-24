@@ -82,7 +82,7 @@ const S = {
   Notifications: withFrame(Notifications, 'narrow'),
   EditProfile: withFrame(EditProfile, 'narrow'),
   SavedAddresses: withFrame(SavedAddresses, 'narrow'),
-  EditAddress: withFrame(EditAddress, 'narrow'),
+  EditAddress: withFrame(EditAddress, 'form'),
   HelpSupport: withFrame(HelpSupport, 'narrow'),
   TermsPrivacy: withFrame(TermsPrivacy, 'narrow'),
   DeleteAccount: withFrame(DeleteAccount, 'form'),

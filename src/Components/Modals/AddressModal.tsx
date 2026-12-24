@@ -14,6 +14,7 @@ import CustomIcon from '../CustomIcon';
 import { CustomText } from '../CustomText';
 import { useAddresses } from '../../Services/Apis/address/getAddressesApi';
 import COLORS from '../../Utilities/Colors';
+import { useSheetLayout } from '../../Utilities/ModalLayout';
 import {
   deviceHeight,
   horizontalScale,
@@ -32,6 +33,7 @@ const AddressModal: FC<AddressModalProps> = ({
   onAddNewAddress,
 }) => {
   const insets = useSafeAreaInsets();
+  const sheetLayout = useSheetLayout();
   const { addresses, selectedAddress, selectAddress } = useAddresses();
 
   const handleSelect = (id: string) => {
@@ -48,11 +50,11 @@ const AddressModal: FC<AddressModalProps> = ({
     <Modal
       visible={visible}
       transparent
-      animationType="slide"
+      animationType="fade"
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, sheetLayout.overlay]}>
         {/* Backdrop touchable to close */}
         <Pressable style={styles.backdrop} onPress={onClose} />
 
@@ -60,6 +62,7 @@ const AddressModal: FC<AddressModalProps> = ({
         <View
           style={[
             styles.sheetContainer,
+            sheetLayout.sheet,
             { paddingBottom: Math.max(insets.bottom, verticalScale(20)) },
           ]}
         >
@@ -215,7 +218,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: horizontalScale(24),
     borderTopRightRadius: horizontalScale(24),
     paddingHorizontal: horizontalScale(20),
-    maxHeight: deviceHeight * 0.75,
+    maxHeight: '80%',
   },
   handle: {
     width: horizontalScale(40),

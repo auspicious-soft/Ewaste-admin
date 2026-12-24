@@ -30,6 +30,7 @@ import { getErrorMessage } from '../../Utilities/Formatters';
 
 import COLORS from '../../Utilities/Colors';
 import indiaStatesCities from '../../Utilities/indiaStatesCities.json';
+import { useResponsive } from '../../Utilities/Responsive';
 import {
   horizontalScale,
   responsiveFontSize,
@@ -134,6 +135,35 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
     }
   }, [addresses, existingAddress?.id]);
   const [isCityPickerVisible, setIsCityPickerVisible] = useState(false);
+  const { isTablet } = useResponsive();
+
+  // Inline validation: one message under each field that needs fixing
+  type FieldKey = 'label' | 'houseNo' | 'sector' | 'state' | 'city' | 'pinCode';
+  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
+  const fieldOffsets = useRef<Partial<Record<FieldKey, number>>>({});
+  const clearError = (key: FieldKey) =>
+    setErrors(prev => (prev[key] ? { ...prev, [key]: undefined } : prev));
+  const trackOffset = (key: FieldKey) => (e: any) => {
+    fieldOffsets.current[key] = e.nativeEvent.layout.y;
+  };
+  const renderError = (key: FieldKey) =>
+    errors[key] ? (
+      <View style={styles.errorRow}>
+        <View style={styles.errorDot}>
+          <CustomText fontFamily="plusBold" fontSize={9} color={COLORS.white}>
+            !
+          </CustomText>
+        </View>
+        <CustomText
+          fontFamily="plusMedium"
+          fontSize={11.5}
+          color={COLORS.error}
+          style={styles.errorText}
+        >
+          {errors[key]}
+        </CustomText>
+      </View>
+    ) : null;
 
   const stateOptions = useMemo(
     () => indiaStatesCities.states.map(item => item.name),
@@ -192,6 +222,7 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
   };
 
   const handleSelectState = (stateName: string) => {
+    clearError('state');
     if (stateName !== selectedState) {
       setSelectedState(stateName);
       setCity('');
@@ -213,6 +244,7 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
 
   const handlePinCodeChange = (text: string) => {
     setPinCode(text.replace(/[^0-9]/g, '').slice(0, 6));
+    clearError('pinCode');
   };
 
   const handleOpenMapModal = () => {
@@ -226,59 +258,39 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
       return;
     }
 
+    const nextErrors: Partial<Record<FieldKey, string>> = {};
     if (!addressLabel.trim()) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'Address Label is required.',
-      });
-      return;
+      nextErrors.label = 'Please enter a label, e.g. Home or Office.';
     }
     if (!houseNo.trim()) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'House/Flat No is required.',
-      });
-      return;
+      nextErrors.houseNo = 'Please enter your house or flat number.';
     }
     if (!sector.trim()) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'Sector/Area is required.',
-      });
-      return;
+      nextErrors.sector = 'Please enter your sector or area.';
     }
     if (!selectedState.trim()) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'State is required.',
-      });
-      return;
+      nextErrors.state = 'Please select your state.';
     }
     if (!city.trim()) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'City is required.',
-      });
-      return;
+      nextErrors.city = selectedState.trim()
+        ? 'Please select your city.'
+        : 'Select a state first, then your city.';
     }
     if (!pinCode.trim()) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'Pin Code is required.',
-      });
-      return;
+      nextErrors.pinCode = 'Please enter your pin code.';
+    } else if (!/^\d{6}$/.test(pinCode.trim())) {
+      nextErrors.pinCode = 'Pin code must be 6 digits.';
     }
-    if (!/^\d{6}$/.test(pinCode.trim())) {
-      showToast({
-        type: 'error',
-        title: 'Validation Error',
-        message: 'Please enter a valid 6-digit Pin Code.',
+
+    setErrors(nextErrors);
+    const firstInvalid = (
+      ['label', 'houseNo', 'sector', 'state', 'city', 'pinCode'] as FieldKey[]
+    ).find(key => nextErrors[key]);
+    if (firstInvalid) {
+      const y = fieldOffsets.current[firstInvalid] ?? 0;
+      scrollViewRef.current?.scrollTo({
+        y: Math.max(y - verticalScale(12), 0),
+        animated: true,
       });
       return;
     }
@@ -418,7 +430,7 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
           overScrollMode="always"
         >
           {/* Address Label */}
-          <View style={styles.fieldGroup}>
+          <View style={styles.fieldGroup} onLayout={trackOffset('label')}>
             <View style={styles.labelRow}>
               <CustomText
                 fontFamily="plusRegular"
@@ -435,20 +447,24 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 {' *'}
               </CustomText>
             </View>
-            <View style={styles.inputBox}>
+            <View style={[styles.inputBox, !!errors.label && styles.boxError]}>
               <TextInput
                 style={styles.input}
                 value={addressLabel}
-                onChangeText={setAddressLabel}
+                onChangeText={text => {
+                  setAddressLabel(text);
+                  clearError('label');
+                }}
                 placeholder="e.g. Home, Office"
-                placeholderTextColor={COLORS.placeholder}
+                placeholderTextColor={COLORS.mutedText}
                 onFocus={() => handleInputFocus(0)}
               />
             </View>
+            {renderError('label')}
           </View>
 
           {/* House/Flat No */}
-          <View style={styles.fieldGroup}>
+          <View style={styles.fieldGroup} onLayout={trackOffset('houseNo')}>
             <View style={styles.labelRow}>
               <CustomText
                 fontFamily="plusRegular"
@@ -465,20 +481,24 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 {' *'}
               </CustomText>
             </View>
-            <View style={styles.inputBox}>
+            <View style={[styles.inputBox, !!errors.houseNo && styles.boxError]}>
               <TextInput
                 style={styles.input}
                 value={houseNo}
-                onChangeText={setHouseNo}
+                onChangeText={text => {
+                  setHouseNo(text);
+                  clearError('houseNo');
+                }}
                 placeholder="e.g. House 12"
-                placeholderTextColor={COLORS.placeholder}
+                placeholderTextColor={COLORS.mutedText}
                 onFocus={() => handleInputFocus(verticalScale(50))}
               />
             </View>
+            {renderError('houseNo')}
           </View>
 
           {/* Sector/Area */}
-          <View style={styles.fieldGroup}>
+          <View style={styles.fieldGroup} onLayout={trackOffset('sector')}>
             <View style={styles.labelRow}>
               <CustomText
                 fontFamily="plusRegular"
@@ -495,20 +515,28 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 {' *'}
               </CustomText>
             </View>
-            <View style={styles.inputBox}>
+            <View style={[styles.inputBox, !!errors.sector && styles.boxError]}>
               <TextInput
                 style={styles.input}
                 value={sector}
-                onChangeText={setSector}
+                onChangeText={text => {
+                  setSector(text);
+                  clearError('sector');
+                }}
                 placeholder="e.g. Sector 34"
-                placeholderTextColor={COLORS.placeholder}
+                placeholderTextColor={COLORS.mutedText}
                 onFocus={() => handleInputFocus(verticalScale(110))}
               />
             </View>
+            {renderError('sector')}
           </View>
 
+          <View style={isTablet ? styles.fieldRow : undefined}>
           {/* State Dropdown */}
-          <View style={styles.fieldGroup}>
+          <View
+            style={[styles.fieldGroup, isTablet && styles.fieldRowItem]}
+            onLayout={trackOffset('state')}
+          >
             <View style={styles.labelRow}>
               <CustomText
                 fontFamily="plusRegular"
@@ -528,12 +556,12 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
             <TouchableOpacity
               activeOpacity={0.8}
               onPress={handleOpenStatePicker}
-              style={styles.dropdownBox}
+              style={[styles.dropdownBox, !!errors.state && styles.boxError]}
             >
               <CustomText
                 fontFamily="plusRegular"
                 fontSize={14}
-                color={selectedState ? COLORS.secondaryText : COLORS.placeholder}
+                color={selectedState ? COLORS.primaryText : COLORS.mutedText}
                 style={styles.dropdownText}
                 numberOfLines={1}
               >
@@ -545,10 +573,14 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 height={verticalScale(14)}
               />
             </TouchableOpacity>
+            {renderError('state')}
           </View>
 
           {/* City Dropdown (Disabled until State is selected) */}
-          <View style={styles.fieldGroup}>
+          <View
+            style={[styles.fieldGroup, isTablet && styles.fieldRowItem]}
+            onLayout={trackOffset('city')}
+          >
             <View style={styles.labelRow}>
               <CustomText
                 fontFamily="plusRegular"
@@ -572,6 +604,7 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
               style={[
                 styles.dropdownBox,
                 !selectedState && styles.dropdownBoxDisabled,
+                !!errors.city && styles.boxError,
               ]}
             >
               <CustomText
@@ -581,8 +614,8 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                   !selectedState
                     ? COLORS.mutedText
                     : city
-                    ? COLORS.secondaryText
-                    : COLORS.placeholder
+                    ? COLORS.primaryText
+                    : COLORS.mutedText
                 }
                 style={styles.dropdownText}
                 numberOfLines={1}
@@ -599,10 +632,12 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 />
               </View>
             </TouchableOpacity>
+            {renderError('city')}
+          </View>
           </View>
 
           {/* Pin Code */}
-          <View style={styles.fieldGroup}>
+          <View style={styles.fieldGroup} onLayout={trackOffset('pinCode')}>
             <View style={styles.labelRow}>
               <CustomText
                 fontFamily="plusRegular"
@@ -619,18 +654,19 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 {' *'}
               </CustomText>
             </View>
-            <View style={styles.inputBox}>
+            <View style={[styles.inputBox, !!errors.pinCode && styles.boxError]}>
               <TextInput
                 style={styles.input}
                 value={pinCode}
                 onChangeText={handlePinCodeChange}
                 placeholder="e.g. 160055"
-                placeholderTextColor={COLORS.placeholder}
+                placeholderTextColor={COLORS.mutedText}
                 keyboardType="number-pad"
                 maxLength={6}
                 onFocus={() => handleInputFocus(verticalScale(230))}
               />
             </View>
+            {renderError('pinCode')}
           </View>
 
           {/* Select Location */}
@@ -657,7 +693,7 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 value={location}
                 onChangeText={setLocation}
                 placeholder="Choose on map or type location"
-                placeholderTextColor={COLORS.placeholder}
+                placeholderTextColor={COLORS.mutedText}
                 onFocus={() => handleInputFocus(verticalScale(240))}
               />
               <TouchableOpacity
@@ -692,7 +728,7 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
                 value={instructions}
                 onChangeText={setInstructions}
                 placeholder="Beware of dog."
-                placeholderTextColor={COLORS.placeholder}
+                placeholderTextColor={COLORS.mutedText}
                 onFocus={() => handleInputFocus(verticalScale(330))}
               />
             </View>
@@ -784,7 +820,10 @@ const EditAddress: FC<EditAddressScreenProps> = ({ navigation, route }) => {
         selectedValue={city}
         searchPlaceholder="Search city..."
         emptyText="No matching city found"
-        onSelect={setCity}
+        onSelect={value => {
+          setCity(value);
+          clearError('city');
+        }}
         onClose={() => setIsCityPickerVisible(false)}
       />
     </View>
@@ -829,6 +868,35 @@ const styles = StyleSheet.create({
   fieldGroup: {
     marginBottom: verticalScale(16),
   },
+  fieldRow: {
+    flexDirection: 'row',
+    gap: horizontalScale(12),
+  },
+  fieldRowItem: {
+    flex: 1,
+    minWidth: 0,
+  },
+  boxError: {
+    borderColor: COLORS.error,
+    backgroundColor: '#FEF2F2',
+  },
+  errorRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: verticalScale(6),
+    gap: horizontalScale(6),
+  },
+  errorDot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: COLORS.error,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  errorText: {
+    flex: 1,
+  },
   labelRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -847,7 +915,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: FONTS.plusRegular,
     fontSize: responsiveFontSize(14),
-    color: COLORS.secondaryText,
+    color: COLORS.primaryText,
     paddingVertical: 0,
   },
   dropdownBox: {
@@ -888,7 +956,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: FONTS.plusRegular,
     fontSize: responsiveFontSize(14),
-    color: COLORS.secondaryText,
+    color: COLORS.primaryText,
     paddingVertical: 0,
     marginRight: horizontalScale(8),
   },

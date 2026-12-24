@@ -16,6 +16,7 @@ import {
 import { SvgProps } from 'react-native-svg';
 import FONTS from '../Assets/Fonts';
 import COLORS from '../Utilities/Colors';
+import { useModalOverlayInset } from '../Utilities/ModalLayout';
 import {
   horizontalScale,
   responsiveFontSize,
@@ -70,11 +71,12 @@ const CustomInput: FC<CustomInputProps> = ({
   onFocus,
   onBlur,
   keyboardType,
-  textColor = COLORS.secondaryText,
+  textColor = COLORS.primaryText,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
+  const overlayInset = useModalOverlayInset();
 
   const resolvedKeyboardType =
     keyboardType ??
@@ -148,7 +150,7 @@ const CustomInput: FC<CustomInputProps> = ({
           keyboardType={resolvedKeyboardType}
           value={value}
           placeholder={placeholder}
-          placeholderTextColor={COLORS.placeholder}
+          placeholderTextColor={COLORS.mutedText}
           secureTextEntry={type === 'password'}
           multiline={type === 'textArea' || rest.multiline}
           onChangeText={onChangeText}
@@ -183,7 +185,7 @@ const CustomInput: FC<CustomInputProps> = ({
         onRequestClose={() => setShowDropdown(false)}
       >
         <Pressable
-          style={styles.modalOverlay}
+          style={[styles.modalOverlay, overlayInset]}
           onPress={() => setShowDropdown(false)}
         >
           <View style={styles.dropdownContainer}>
@@ -242,7 +244,7 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
     fontFamily: FONTS.plusRegular,
     fontSize: responsiveFontSize(14),
-    color: COLORS.secondaryText,
+    color: COLORS.primaryText,
   },
   textAreaInput: {
     textAlignVertical: 'top',

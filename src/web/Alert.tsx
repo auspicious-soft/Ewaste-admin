@@ -7,6 +7,7 @@
  * re-exports this file.
  */
 import React, { useEffect, useState } from 'react';
+import { useModalOverlayInset } from '../Utilities/ModalLayout';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native-web';
 
 type AlertButton = {
@@ -78,6 +79,7 @@ const close = (button?: AlertButton) => {
 /** Mount once at the root of the app. */
 export const AlertHost = () => {
   const [request, setRequest] = useState<AlertRequest | null>(queue[0] ?? null);
+  const overlayInset = useModalOverlayInset(20);
 
   useEffect(() => {
     listeners.add(setRequest);
@@ -99,7 +101,7 @@ export const AlertHost = () => {
         if (dismissible) close(cancelButton);
       }}>
       <Pressable
-        style={styles.overlay}
+        style={[styles.overlay, overlayInset]}
         onPress={() => {
           if (dismissible) close(cancelButton);
         }}

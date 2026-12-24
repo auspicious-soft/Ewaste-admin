@@ -11,6 +11,7 @@ import ICONS from '../../Assets/Icons';
 import CustomIcon from '../CustomIcon';
 import { CustomText } from '../CustomText';
 import COLORS from '../../Utilities/Colors';
+import { useModalOverlayInset } from '../../Utilities/ModalLayout';
 import { horizontalScale, verticalScale } from '../../Utilities/Metrics';
 
 type PickupCancelModalProps = {
@@ -32,6 +33,7 @@ const PickupCancelModal: FC<PickupCancelModalProps> = ({
   cancelButtonText = 'Keep Pickup',
   confirmButtonText = 'Yes, Cancel',
 }) => {
+  const overlayInset = useModalOverlayInset(horizontalScale(24));
   const handleConfirm = () => {
     if (onConfirmCancel) {
       onConfirmCancel();
@@ -48,7 +50,7 @@ const PickupCancelModal: FC<PickupCancelModalProps> = ({
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, overlayInset]}>
         {/* Backdrop */}
         <Pressable style={styles.backdrop} onPress={onClose} />
 

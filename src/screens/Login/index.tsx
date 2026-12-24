@@ -268,7 +268,6 @@ const Login: FC<SignInScreenProps> = ({ navigation, route }) => {
             onSubmitEditing={handleLogin}
             error={error}
             baseStyle={styles.inputWrapper}
-            textColor={COLORS.secondaryText}
             leftComponent={
               <TouchableOpacity
                 activeOpacity={0.7}
@@ -283,7 +282,7 @@ const Login: FC<SignInScreenProps> = ({ navigation, route }) => {
                 <CustomText
                   fontFamily="plusRegular"
                   fontSize={14}
-                  color={COLORS.secondaryText}
+                  color={COLORS.primaryText}
                 >
                   {selectedCountry.dialCode}
                 </CustomText>

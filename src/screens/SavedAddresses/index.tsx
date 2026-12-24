@@ -378,5 +378,6 @@ const styles = StyleSheet.create({
   noteText: {
     marginTop: verticalScale(16),
     lineHeight: verticalScale(18),
+    textAlign: 'center',
   },
 });

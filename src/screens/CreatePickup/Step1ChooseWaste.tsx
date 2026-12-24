@@ -19,6 +19,7 @@ import { CustomText } from '../../Components/CustomText';
 import COLORS from '../../Utilities/Colors';
 import { horizontalScale, verticalScale } from '../../Utilities/Metrics';
 import { gridItemWidth, useResponsive } from '../../Utilities/Responsive';
+import { useSheetLayout } from '../../Utilities/ModalLayout';
 import { WasteCategory, WasteItemData } from './types';
 
 export const WASTE_CATEGORIES: WasteCategory[] = [
@@ -93,6 +94,7 @@ const Step1ChooseWaste: FC<Step1ChooseWasteProps> = ({
   // Web: the photo viewer is full-window; the category grid widens on large screens
   const { width: viewerWidth } = useWindowDimensions();
   const { isTablet } = useResponsive();
+  const sheetLayout = useSheetLayout();
   // State for full-screen photo modal slider
   const [viewerState, setViewerState] = useState<{
     photos: string[];
@@ -510,13 +512,13 @@ const Step1ChooseWaste: FC<Step1ChooseWasteProps> = ({
     statusBarTranslucent
     onRequestClose={() => setCategoryPickerItemId(null)}
   >
-    <View style={styles.dropdownModalOverlay}>
+    <View style={[styles.dropdownModalOverlay, sheetLayout.overlay]}>
       <Pressable
         style={styles.dropdownBackdrop}
         onPress={() => setCategoryPickerItemId(null)}
       />
 
-      <View style={styles.dropdownModalContent}>
+      <View style={[styles.dropdownModalContent, sheetLayout.sheet]}>
         {/* Header with Title and Close Button */}
         <View style={styles.dropdownModalHeader}>
           <CustomText
@@ -544,8 +546,12 @@ const Step1ChooseWaste: FC<Step1ChooseWasteProps> = ({
           </TouchableOpacity>
         </View>
 
-        {/* List of categories */}
-        <View style={styles.dropdownList}>
+        {/* List of categories: scrolls when the window is too short for all of them */}
+        <ScrollView
+          style={styles.dropdownList}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
           {WASTE_CATEGORIES.map((cat, idx) => {
             const isSelected =
               categoryPickerItemId !== 'new' &&
@@ -604,7 +610,7 @@ const Step1ChooseWaste: FC<Step1ChooseWasteProps> = ({
               </TouchableOpacity>
             );
           })}
-        </View>
+        </ScrollView>
       </View>
     </View>
   </Modal>
@@ -1174,6 +1180,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: horizontalScale(20),
     paddingTop: verticalScale(20),
     paddingBottom: verticalScale(32),
+    maxHeight: '85%',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -4 },
     shadowOpacity: 0.1,
@@ -1193,6 +1200,7 @@ const styles = StyleSheet.create({
   },
   dropdownList: {
     marginTop: verticalScale(8),
+    flexShrink: 1,
   },
   dropdownCategoryRow: {
     flexDirection: 'row',

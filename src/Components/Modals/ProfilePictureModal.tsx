@@ -12,6 +12,7 @@ import ICONS from '../../Assets/Icons';
 import CustomIcon from '../CustomIcon';
 import { CustomText } from '../CustomText';
 import COLORS from '../../Utilities/Colors';
+import { useSheetLayout } from '../../Utilities/ModalLayout';
 import { horizontalScale, verticalScale } from '../../Utilities/Metrics';
 
 type ProfilePictureModalProps = {
@@ -27,17 +28,18 @@ const ProfilePictureModal: FC<ProfilePictureModalProps> = ({
   onEdit,
   onDelete,
 }) => {
+  const sheetLayout = useSheetLayout();
   const insets = useSafeAreaInsets();
 
   return (
     <Modal
       visible={visible}
       transparent
-      animationType="slide"
+      animationType="fade"
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, sheetLayout.overlay]}>
         {/* Backdrop touchable to close */}
         <Pressable style={styles.backdrop} onPress={onClose} />
 
@@ -45,6 +47,7 @@ const ProfilePictureModal: FC<ProfilePictureModalProps> = ({
         <View
           style={[
             styles.sheetContainer,
+            sheetLayout.sheet,
             { paddingBottom: Math.max(insets.bottom, verticalScale(20)) },
           ]}
         >

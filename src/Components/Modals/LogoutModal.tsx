@@ -11,6 +11,7 @@ import ICONS from '../../Assets/Icons';
 import CustomIcon from '../CustomIcon';
 import { CustomText } from '../CustomText';
 import COLORS from '../../Utilities/Colors';
+import { useModalOverlayInset } from '../../Utilities/ModalLayout';
 import { horizontalScale, verticalScale } from '../../Utilities/Metrics';
 
 type LogoutModalProps = {
@@ -24,6 +25,7 @@ const LogoutModal: FC<LogoutModalProps> = ({
   onClose,
   onLogout,
 }) => {
+  const overlayInset = useModalOverlayInset(horizontalScale(24));
   return (
     <Modal
       visible={visible}
@@ -32,7 +34,7 @@ const LogoutModal: FC<LogoutModalProps> = ({
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.overlay}>
+      <View style={[styles.overlay, overlayInset]}>
         {/* Backdrop */}
         <Pressable style={styles.backdrop} onPress={onClose} />
 

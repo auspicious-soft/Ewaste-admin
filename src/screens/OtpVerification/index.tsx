@@ -147,9 +147,14 @@ const OtpVerification: FC<OtpVerificationScreenProps> = ({
     }
     Keyboard.dismiss();
 
+    if (otp.length === 0) {
+      setStatus('error');
+      setError('Please enter the verification code.');
+      return;
+    }
     if (otp.length !== 6) {
       setStatus('error');
-      setError('Incorrect code. Try again');
+      setError('Please enter the complete 6-digit code.');
       return;
     }
 
@@ -297,6 +302,7 @@ const OtpVerification: FC<OtpVerificationScreenProps> = ({
           <OtpInput
             value={otp}
             onChange={handleOtpChange}
+            onSubmit={isVerified ? undefined : handleVerify}
             error={error}
             disabled={isVerified}
             style={styles.otpWrapper}

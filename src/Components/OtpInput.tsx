@@ -21,6 +21,8 @@ type OtpInputProps = {
   length?: number;
   value: string;
   onChange: (code: string) => void;
+  /** Called when Enter / the keyboard's Done key is pressed in any box. */
+  onSubmit?: () => void;
   error?: string;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -33,6 +35,7 @@ const OtpInput: FC<OtpInputProps> = ({
   length = 6,
   value,
   onChange,
+  onSubmit,
   error,
   disabled = false,
   style,
@@ -105,6 +108,9 @@ const OtpInput: FC<OtpInputProps> = ({
               value={digit}
               onChangeText={text => handleChangeText(text, index)}
               onKeyPress={event => handleKeyPress(event, index)}
+              onSubmitEditing={() => onSubmit?.()}
+              returnKeyType="done"
+              submitBehavior="submit"
               onFocus={() => setFocusedIndex(index)}
               onBlur={() => setFocusedIndex(null)}
               keyboardType="number-pad"
